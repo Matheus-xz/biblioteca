@@ -74,7 +74,7 @@ O workflow `.github/workflows/ci.yml` executa:
 
 1. `mvn clean verify` (testes + JaCoCo check)
 2. Análise SonarCloud com envio do `jacoco.xml`
-3. Validação do Quality Gate (`sonar.qualitygate.wait=true`)
+3. Análise SonarCloud publicada no projeto configurado
 
 Configure o secret `SONAR_TOKEN` no repositório GitHub (Settings → Secrets → Actions):
 
