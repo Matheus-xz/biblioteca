@@ -172,7 +172,7 @@
 				<version>5.6.0.6792</version>
 				<configuration>
 					<sonarOrganization>matheus-xz</sonarOrganization>
-					<sonarProjectKey>Matheus-xz_biblioteca</sonarProjectKey>
+					<sonarProjectKey>Matheus-xz_bibliotreca</sonarProjectKey>
 					<sonarHostUrl>https://sonarcloud.io</sonarHostUrl>
 				</configuration>
 			</plugin>

@@ -103,7 +103,8 @@ jobs:
           test -f sonar-project.properties
           ./mvnw -B -ntp -DskipTests compile sonar:sonar \
             -Dsonar.organization=matheus-xz \
-            -Dsonar.projectKey=Matheus-xz_biblioteca \
+            -Dsonar.projectKey=Matheus-xz_bibliotreca \
             -Dsonar.host.url=https://sonarcloud.io \
+            -Dsonar.token=${SONAR_TOKEN} \
             -Dsonar.qualitygate.wait=true \
             -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
