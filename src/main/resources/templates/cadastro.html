@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro - Biblioteca</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --brown-dark:  #3b1f0e;
+            --brown-mid:   #6b3a20;
+            --brown-warm:  #8b5030;
+            --brown-light: #c48a5c;
+            --brown-pale:  #e8d5c0;
+            --cream:       #f5ede3;
+            --cream-dark:  #edddc9;
+            --gold:        #c9973a;
+            --text-dark:   #2a1505;
+            --text-mid:    #5c3317;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            min-height: 100vh;
+            background-color: var(--brown-dark);
+            background-image:
+                radial-gradient(ellipse at 20% 50%, rgba(107,58,32,0.6) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(139,80,48,0.3) 0%, transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Crect x='0' y='0' width='30' height='1'/%3E%3Crect x='0' y='0' width='1' height='30'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 2.5rem 1rem;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            left: 0; top: 0; bottom: 0;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--gold) 0%, var(--brown-warm) 25%, var(--gold) 50%, var(--brown-mid) 75%, var(--gold) 100%);
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            right: 0; top: 0; bottom: 0;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--gold) 0%, var(--brown-warm) 25%, var(--gold) 50%, var(--brown-mid) 75%, var(--gold) 100%);
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 560px;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .library-emblem {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--gold), var(--brown-warm));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            box-shadow: 0 4px 20px rgba(201,151,58,0.4);
+        }
+        .library-emblem i { font-size: 1.8rem; color: var(--brown-dark); }
+
+        .login-card {
+            background: var(--cream);
+            border-radius: 4px 4px 6px 6px;
+            overflow: hidden;
+            box-shadow:
+                0 2px 0 var(--gold),
+                0 20px 60px rgba(0,0,0,0.5),
+                0 8px 20px rgba(0,0,0,0.3);
+            border-top: 6px solid var(--brown-mid);
+        }
+
+        .card-ribbon {
+            height: 4px;
+            background: linear-gradient(to right, var(--brown-mid), var(--gold), var(--brown-mid));
+        }
+
+        .card-inner { padding: 2.5rem 2.5rem 2rem; }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--brown-dark);
+            text-align: center;
+            margin-bottom: 0.25rem;
+        }
+
+        .card-subtitle {
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--brown-warm);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 1.75rem;
+            font-weight: 600;
+        }
+
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.75rem;
+        }
+        .ornament-divider::before,
+        .ornament-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--brown-light));
+        }
+        .ornament-divider::after {
+            background: linear-gradient(to left, transparent, var(--brown-light));
+        }
+        .ornament-divider span { color: var(--gold); font-size: 1rem; }
+
+        /* Section headings */
+        .section-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--brown-mid);
+            letter-spacing: 0.04em;
+            margin: 1.75rem 0 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .section-heading::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--brown-pale);
+        }
+        .section-heading:first-of-type { margin-top: 0; }
+
+        /* Labels */
+        .form-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: var(--text-mid);
+            margin-bottom: 0.4rem;
+        }
+
+        /* Inputs */
+        .form-control {
+            background-color: #fff;
+            border: 1.5px solid var(--brown-pale);
+            border-radius: 4px;
+            color: var(--text-dark);
+            font-family: 'Lato', sans-serif;
+            font-size: 0.95rem;
+            padding: 0.6rem 0.875rem 0.6rem 2.6rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-control.no-icon {
+            padding-left: 0.875rem;
+        }
+        .form-control:focus {
+            border-color: var(--brown-warm);
+            box-shadow: 0 0 0 3px rgba(139,80,48,0.15);
+            outline: none;
+            background-color: #fff;
+        }
+        .form-control::placeholder { color: #b89880; }
+
+        .input-wrap { position: relative; }
+        .input-wrap .input-icon {
+            position: absolute;
+            left: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--brown-light);
+            font-size: 0.95rem;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* CEP input group */
+        .input-group .form-control { border-right: none; border-radius: 4px 0 0 4px; }
+        .btn-buscar-cep {
+            background: var(--brown-pale);
+            border: 1.5px solid var(--brown-pale);
+            border-left: none;
+            color: var(--brown-mid);
+            font-family: 'Lato', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0 1rem;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+            white-space: nowrap;
+        }
+        .btn-buscar-cep:hover {
+            background: var(--brown-light);
+            color: #fff;
+        }
+        .btn-buscar-cep:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        /* Alerts */
+        .alert {
+            border-radius: 4px;
+            border: none;
+            font-size: 0.875rem;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.25rem;
+        }
+        .alert-danger  { background: #fdf0ed; color: #7a1a0a; border-left: 3px solid #c0392b; }
+        .alert-warning { background: #fdf8ed; color: #7a5a0a; border-left: 3px solid #e67e22; }
+        .alert-success { background: #edfdf0; color: #0a5a1a; border-left: 3px solid #27ae60; }
+        .alert-info    { background: #edf3fd; color: #1a3a7a; border-left: 3px solid #2980b9; }
+
+        /* Submit button */
+        .btn-biblioteca {
+            background: linear-gradient(135deg, var(--brown-mid), var(--brown-warm));
+            color: var(--cream);
+            border: none;
+            border-radius: 4px;
+            font-family: 'Lato', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.75rem;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(107,58,32,0.35);
+            margin-top: 0.75rem;
+        }
+        .btn-biblioteca:hover {
+            background: linear-gradient(135deg, var(--brown-dark), var(--brown-mid));
+            box-shadow: 0 6px 18px rgba(107,58,32,0.45);
+            transform: translateY(-1px);
+            color: var(--cream);
+        }
+        .btn-biblioteca:active { transform: translateY(0); }
+
+        .card-footer-note {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-mid);
+            padding: 1rem 2.5rem 1.5rem;
+            border-top: 1px solid var(--cream-dark);
+        }
+        .card-footer-note a {
+            color: var(--brown-warm);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+        .card-footer-note a:hover { color: var(--gold); text-decoration: underline; }
+
+        .card-base {
+            height: 6px;
+            background: linear-gradient(to right, var(--brown-dark), var(--brown-mid), var(--brown-dark));
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-wrapper">
+
+    <div class="library-emblem">
+        <i class="bi bi-person-plus"></i>
+    </div>
+
+    <div class="login-card">
+        <div class="card-ribbon"></div>
+
+        <div class="card-inner">
+            <h2 class="card-title">Criar Conta</h2>
+            <p class="card-subtitle">Novo leitor</p>
+
+            <div class="ornament-divider"><span>✦</span></div>
+
+            <!-- Alerta CEP (lógica original mantida) -->
+            <div id="cep-alerta" class="alert d-none" role="alert"></div>
+
+            <form th:action="@{/usuarios/cadastro}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+                <!-- Dados pessoais -->
+                <p class="section-heading"><i class="bi bi-person"></i> Dados pessoais</p>
+
+                <div class="mb-3">
+                    <label class="form-label">Nome</label>
+                    <div class="input-wrap">
+                        <i class="bi bi-person input-icon"></i>
+                        <input type="text" name="nome" class="form-control" placeholder="Seu nome completo" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <div class="input-wrap">
+                        <i class="bi bi-envelope input-icon"></i>
+                        <input type="email" name="email" class="form-control" placeholder="seu@email.com" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Senha</label>
+                    <div class="input-wrap">
+                        <i class="bi bi-lock input-icon"></i>
+                        <input type="password" name="senha" class="form-control" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <!-- Endereço -->
+                <p class="section-heading"><i class="bi bi-geo-alt"></i> Endereço</p>
+
+                <div class="mb-3">
+                    <label class="form-label">CEP</label>
+                    <div class="input-group input-wrap">
+                        <i class="bi bi-mailbox input-icon"></i>
+                        <input type="text" name="cep" id="cep" class="form-control" placeholder="00000-000" maxlength="9" required>
+                        <button type="button" id="btn-buscar-cep" class="btn-buscar-cep">
+                            <i class="bi bi-search me-1"></i>Buscar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Logradouro</label>
+                    <div class="input-wrap">
+                        <i class="bi bi-signpost input-icon"></i>
+                        <input type="text" name="logradouro" id="logradouro" class="form-control" placeholder="Rua / Avenida" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-5 mb-3">
+                        <label class="form-label">Número</label>
+                        <input type="text" name="numero" id="numero" class="form-control no-icon" placeholder="Ex: 123" required>
+                    </div>
+                    <div class="col-md-7 mb-3">
+                        <label class="form-label">Complemento</label>
+                        <input type="text" name="complemento" id="complemento" class="form-control no-icon" placeholder="Apto, bloco...">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Bairro</label>
+                    <div class="input-wrap">
+                        <i class="bi bi-map input-icon"></i>
+                        <input type="text" name="bairro" id="bairro" class="form-control" placeholder="Seu bairro" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-8 mb-3">
+                        <label class="form-label">Cidade</label>
+                        <div class="input-wrap">
+                            <i class="bi bi-building input-icon"></i>
+                            <input type="text" name="cidade" id="cidade" class="form-control" placeholder="Cidade" required>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">UF</label>
+                        <input type="text" name="estado" id="estado" class="form-control no-icon" maxlength="2" placeholder="SP" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-biblioteca">
+                    <i class="bi bi-check-circle me-2"></i>Cadastrar
+                </button>
+            </form>
+        </div>
+
+        <div class="card-footer-note">
+            Já tem conta? <a href="/login">Faça login</a>
+        </div>
+
+        <div class="card-base"></div>
+    </div>
+</div>
+
+<script>
+    const btnBuscarCep = document.getElementById('btn-buscar-cep');
+    const alertaCep = document.getElementById('cep-alerta');
+
+    function mostrarAlertaCep(mensagem, tipo) {
+        alertaCep.textContent = mensagem;
+        alertaCep.className = 'alert alert-' + tipo;
+        alertaCep.classList.remove('d-none');
+    }
+
+    async function buscarCep() {
+        const cep = document.getElementById('cep').value.trim();
+        if (!cep) {
+            mostrarAlertaCep('Informe o CEP antes de buscar.', 'warning');
+            return;
+        }
+
+        btnBuscarCep.disabled = true;
+        alertaCep.classList.add('d-none');
+
+        try {
+            const resposta = await fetch('/usuarios/buscar-cep?cep=' + encodeURIComponent(cep));
+            if (!resposta.ok) {
+                mostrarAlertaCep('CEP não encontrado.', 'warning');
+                return;
+            }
+
+            const dados = await resposta.json();
+            document.getElementById('cep').value = dados.cep || cep;
+            document.getElementById('logradouro').value = dados.logradouro || '';
+            document.getElementById('complemento').value = dados.complemento || '';
+            document.getElementById('bairro').value = dados.bairro || '';
+            document.getElementById('cidade').value = dados.cidade || '';
+            document.getElementById('estado').value = dados.estado || '';
+            document.getElementById('numero').focus();
+            mostrarAlertaCep('Endereço preenchido. Informe o número.', 'success');
+        } catch (e) {
+            mostrarAlertaCep('Erro ao consultar o CEP. Tente novamente.', 'danger');
+        } finally {
+            btnBuscarCep.disabled = false;
+        }
+    }
+
+    btnBuscarCep.addEventListener('click', buscarCep);
+</script>
+</body>
+</html>
